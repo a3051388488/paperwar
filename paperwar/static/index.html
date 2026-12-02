@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>纸上谈兵 · Python 版</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header id="topbar">
+  <div class="brand">
+    <span class="logo">兵</span>
+    <div class="brand-text"><b>纸上谈兵</b><small>Python 复刻版 · 自己下命令</small></div>
+  </div>
+  <nav id="levelTabs"></nav>
+  <div class="top-actions">
+    <button id="helpBtn" class="ghost small">玩法</button>
+  </div>
+</header>
+
+<main>
+  <aside id="side">
+    <section class="panel info">
+      <div class="panel-head"><h2 id="lvName">—</h2><span id="lvIndex" class="badge">第 1 关</span></div>
+      <p id="lvSub" class="sub"></p>
+      <p id="lvTip" class="tip"></p>
+      <div class="stats">
+        <div><span>可用</span><b id="budgetText">0</b></div>
+        <div><span>人数</span><b id="countText">0</b></div>
+        <div><span>时限</span><b id="timeText">0s</b></div>
+      </div>
+      <div class="objective"><span>目标</span><b id="objectiveText">—</b></div>
+      <div class="diff-row">
+        <span>难度</span>
+        <div class="seg" id="diffRow">
+          <button data-diff="easy" class="on">轻松</button>
+          <button data-diff="normal">标准</button>
+          <button data-diff="hard">硬核</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel shop" id="shopPanel">
+      <div class="panel-head"><h3>征兵</h3><span id="costBadge" class="badge">0 / 0</span></div>
+      <div id="palette" class="palette"></div>
+      <p class="hint">点兵种，再点地图放置。点已经放好的兵可以撤掉。</p>
+    </section>
+
+    <section class="panel battle hidden" id="battlePanel">
+      <div class="panel-head"><h3>指挥</h3><span id="selBadge" class="badge">0 个</span></div>
+      <div class="btn-row">
+        <button id="holdBtn">原地守 <kbd>H</kbd></button>
+        <button id="freeBtn">自由 <kbd>F</kbd></button>
+        <button id="allBtn">全选 <kbd>Ctrl A</kbd></button>
+      </div>
+      <div class="btn-row">
+        <button id="pauseBtn">暂停 <kbd>Space</kbd></button>
+        <button id="speedBtn">1×</button>
+        <button id="restartBtn" class="danger">重开</button>
+      </div>
+      <p class="hint">左键框选或点选，右键让选中的兵移动 / 攻击。滚轮缩放，中键拖动视角。</p>
+      <div id="feed" class="feed"></div>
+    </section>
+
+    <div class="actions" id="deployActions">
+      <button id="autoBtn" class="ghost">自动布阵</button>
+      <button id="clearBtn" class="ghost">清空</button>
+      <button id="startBtn" class="primary">开始战斗</button>
+    </div>
+  </aside>
+
+  <section id="stage">
+    <canvas id="game"></canvas>
+    <div id="hud">
+      <div class="hud-left"><span id="mapName"></span><span id="hintText" class="hint-inline"></span><span id="forceText" class="hint-inline"></span></div>
+      <div class="hud-right"><span id="clock">0.0s</span></div>
+    </div>
+    <div id="bossBar" class="boss-bar hidden">
+      <span>镇山兽</span>
+      <div class="bar"><i id="bossFill"></i></div>
+      <em id="bossHp">3200</em>
+    </div>
+    <div id="toast" class="toast hidden"></div>
+
+    <div id="overlay" class="overlay hidden">
+      <div class="result-card">
+        <div id="resultTag" class="tag">过关</div>
+        <h2 id="resultTitle">—</h2>
+        <p id="resultReason"></p>
+        <div id="resultStats" class="result-stats"></div>
+        <div class="btn-row">
+          <button id="retryBtn" class="ghost">再来一次</button>
+          <button id="nextBtn" class="primary">下一关</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="help" class="overlay hidden">
+      <div class="help-card">
+        <h2>怎么玩</h2>
+        <ol>
+          <li><b>布阵</b>：左边选兵种，点地图放在绿色布阵区里；预算用完为止。</li>
+          <li><b>开打</b>：点「开始战斗」。不开命令的话，兵会按默认行为自己找最近的敌人打。</li>
+          <li><b>指挥</b>：左键框选 / 点选自己的兵，右键点地移动、点敌人集火。H 原地守，F 恢复自由。</li>
+          <li><b>过关</b>：每关目标不同，见左侧「目标」。过关后比谁花得少。</li>
+        </ol>
+        <div class="keys">
+          <span><kbd>空格</kbd> 暂停</span><span><kbd>Ctrl A</kbd> 全选</span>
+          <span><kbd>1</kbd>/<kbd>2</kbd>/<kbd>3</kbd> 速度</span><span><kbd>Esc</kbd> 取消选择</span>
+          <span><kbd>滚轮</kbd> 缩放</span><span><kbd>中键拖</kbd> 平移</span>
+        </div>
+        <h3>九种兵</h3>
+        <table id="helpTable"></table>
+        <button id="closeHelp" class="primary">知道了</button>
+      </div>
+    </div>
+  </section>
+</main>
+<script src="/static/game.js"></script>
+</body>
+</html>
